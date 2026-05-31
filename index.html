@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – NOVATECH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="page-login" class="page active">
+
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2
+                   M9 5a2 2 0 002 2h2a2 2 0 002-2
+                   M9 5a2 2 0 012-2h2a2 2 0 012 2
+                   m-6 9l2 2 4-4"/>
+        </svg>
+      </div>
+      <span class="brand-name">NOVATECH Mauritania</span>
+    </div>
+
+    <h1 class="login-hero-title">
+      Gérez vos tâches<br>avec <span>efficacité</span>
+    </h1>
+    <p class="login-hero-sub">
+      Une interface simple et puissante pour organiser le travail de votre équipe au quotidien.
+    </p>
+
+    <div class="login-dots">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <h2>Connexion</h2>
+    <p class="subtitle">Entrez vos identifiants pour accéder à votre espace</p>
+
+    <div class="form-group">
+      <label>Adresse e-mail</label>
+      <input type="email" id="input-email" placeholder="admin@test.com" autocomplete="email" />
+    </div>
+
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input type="password" id="input-password" placeholder="••••••••" autocomplete="current-password" />
+      <div class="error-msg" id="login-error">Email ou mot de passe incorrect.</div>
+    </div>
+
+    <button class="btn-login" id="btn-login" onclick="doLogin()">Se connecter</button>
+
+    <div class="login-hint">
+      <p>
+        <strong>Compte de test :</strong><br>
+        Email : admin@test.com &nbsp;·&nbsp; Mot de passe : 1234
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div id="page-app" class="page">
+
+
+  <nav class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+             xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2
+                   M9 5a2 2 0 002 2h2a2 2 0 002-2
+                   M9 5a2 2 0 012-2h2a2 2 0 012 2
+                   m-6 9l2 2 4-4"/>
+        </svg>
+      </div>
+      <span>TaskFlow</span>
+    </div>
+
+    <div class="topbar-sep"></div>
+
+    <span class="topbar-clock" id="clock"></span>
+
+    <div class="topbar-user">
+      <div class="topbar-avatar" id="user-avatar">AD</div>
+      <span class="topbar-name" id="user-name">Admin</span>
+    </div>
+
+    <button class="btn-logout" onclick="doLogout()">
+      <svg viewBox="0 0 24 24">
+        <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+      </svg>
+      Déconnexion
+    </button>
+  </nav>
+
+  <main class="app-main">
+
+    <div class="welcome-row">
+      <h1 id="welcome-msg">Bienvenue 👋</h1>
+      <p id="welcome-date"></p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total tâches</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-label">En cours</div>
+        <div class="stat-value" id="stat-pending">0</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Terminées</div>
+        <div class="stat-value" id="stat-done">0</div>
+      </div>
+    </div>
+
+    <div class="add-task-card">
+      <div class="add-task-row">
+        <div class="add-task-inputs">
+          <input
+            class="task-input"
+            type="text"
+            id="new-task-name"
+            placeholder="Nouvelle tâche…"
+            onkeydown="if(event.key==='Enter') addTask()"
+          />
+          <input
+            class="task-input"
+            type="date"
+            id="new-task-date"
+            title="Date d'échéance (optionnel)"
+          />
+        </div>
+        <button class="btn-add" onclick="addTask()">
+          <svg viewBox="0 0 24 24">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5"  y1="12" x2="19" y2="12"/>
+          </svg>
+          Ajouter
+        </button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2 class="section-title">Mes tâches</h2>
+      <div class="filter-tabs">
+        <button class="filter-tab active"  onclick="setFilter('all',     this)">Toutes</button>
+        <button class="filter-tab"         onclick="setFilter('pending', this)">En cours</button>
+        <button class="filter-tab"         onclick="setFilter('done',    this)">Terminées</button>
+      </div>
+    </div>
+
+    <div class="task-list" id="task-list"></div>
+
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
